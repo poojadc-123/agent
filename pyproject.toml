@@ -1,20 +1,15 @@
 [project]
-name = "claims-assistant"
+name = "crewai-assistant"
 version = "0.1.0"
-description = "LangGraph test agent for the NHI Registry POC on PPC (customer lookup + refunds through Federated Guardrails)"
+description = "CrewAI test agent for the NHI Registry on PPC (model calls through the AI Gateway with the agent identity)"
 requires-python = ">=3.11"
 dependencies = [
-    "langgraph>=1.0",
-    "langchain>=1.0",
-    "langchain-anthropic>=1.0",
-    "pty-agent-sdk",
+    "crewai[anthropic]",
+    "protegrity-agent-sdk",
 ]
 
 [project.scripts]
-claims-assistant = "claims_assistant.__main__:main"
-
-[tool.uv.sources]
-pty-agent-sdk = { path = "../../sdk", editable = true }
+crewai-assistant = "crewai_assistant.__main__:main"
 
 [build-system]
 requires = ["uv_build>=0.11.8,<0.12.0"]
